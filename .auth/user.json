@@ -1,0 +1,165 @@
+{
+  "cookies": [
+    {
+      "name": "_octo",
+      "value": "GH1.1.1165738342.1796316480",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": 1827852488.735924,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "cpu_bucket",
+      "value": "lg",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "tz",
+      "value": "Asia%2FCalcutta",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_device_id",
+      "value": "166d859d8f754c263982c445f0b97d80",
+      "domain": "github.com",
+      "path": "/",
+      "expires": 1827852483.156848,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "preferred_color_mode",
+      "value": "light",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "saved_user_sessions",
+      "value": "341584095%3AcL2HCdgo5N7Q-mD1RAt2hTH2pyymSIqO66rcLFRIbz2sP_Hu",
+      "domain": "github.com",
+      "path": "/",
+      "expires": 1804092484.516603,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "user_session",
+      "value": "cL2HCdgo5N7Q-mD1RAt2hTH2pyymSIqO66rcLFRIbz2sP_Hu",
+      "domain": "github.com",
+      "path": "/",
+      "expires": 1797526084.516847,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Host-user_session_same_site",
+      "value": "cL2HCdgo5N7Q-mD1RAt2hTH2pyymSIqO66rcLFRIbz2sP_Hu",
+      "domain": "github.com",
+      "path": "/",
+      "expires": 1797526084.516921,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "tz",
+      "value": "Asia%2FCalcutta",
+      "domain": "github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "color_mode",
+      "value": "%7B%22color_mode%22%3A%22auto%22%2C%22light_theme%22%3A%7B%22name%22%3A%22light%22%2C%22color_mode%22%3A%22light%22%7D%2C%22dark_theme%22%3A%7B%22name%22%3A%22dark%22%2C%22color_mode%22%3A%22dark%22%7D%7D",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "logged_in",
+      "value": "yes",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": 1827852484.517118,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "dotcom_user",
+      "value": "ogtester85-ai",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": 1827852484.517193,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "last_write_ms",
+      "value": "1796316485131",
+      "domain": "github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__Host-ghlw",
+      "value": "1WK4YaaL8%2FEKGbHX0gdnxdxIAQjzwO7srj4vPCKlQyHN3wXyvzMlbCy3z9fTku8dPaYctshn3Ss4YcZPaavHAMeqWjRzZQLOoDaCqM%2BisZhfNkoNRrIg5xQqNt649DTfIUfW%2BCgECqPK8a7YvIMpkOJtmMADy7k9KANo9nmumlbr93svSiRjDLzLLyNhDpglz3aGNE0uJ%2FdTu3T5qbZBh1Xr45GmnrRXmki8nw%2F%2FjqoZLn3PTbs5RDx8QICZ%2FdhiA0FddGOmg9pf%2B2K06VuY75FUeR8DHO%2BtOjvQp6nKy0B9kvpKQSUL2cvzmgK%2BSKFYNRzencVVKijC7Hw4mcqmEenKqJWtRccm9VKVytLpB2luiqsV65KQDqm3Ta8TgCXCYxeHhJo8RBGqQRwWYCbEVJ5Rc8PumROAM4jqpXTbcFw1oJMZB%2BaTL7xm%2BmYg2wMEp%2FWJ--OwkOhImnm8Zp%2F%2B0T--dnj4x5jFl%2B%2FRC072NBiyfA%3D%3D",
+      "domain": "github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ui_eligible",
+      "value": "true",
+      "domain": ".github.com",
+      "path": "/",
+      "expires": 1827852484.481154,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_gh_sess",
+      "value": "iOBdpaEkIeYpCiMCM6ppmgKfbPFqNo96pPvn%2FmYOcwKHIxoGwICC99cG%2BOVEjkHI6QVlHql05BXSb%2F1fFfppK0Ouh7Sz7mK0QGDBV8clyn%2Bl7kaqhIIx1Hjwg3jh854Ex1FJZoXC%2B64FNvmAHYG2NiYZ0Kj4z0fUv5jeJLZz7Eaeeu4mXz7RHkZNVv28B8f8wVrEi14LDmH9%2BdD9ZtSdQMqCU5PLoS%2BmDnvZ8HgvZfPXOMz9lyTwQ3JpY0V0oAuhHzJoJTLaJg%2FxVQ%2FUYbEa%2FbpfBT%2Fir%2B4eaehXaCq69SXCVfg%2BLSfQQBrJgyH4equPq7zDpYxW%2FMJiLzBHh5ZYKI7Bt%2BXB%2Brrn9yuZhXqv6fcH%2BziiYA41E4rjQHTjQ%2FAgNtriBlqGglQ%2B%2BFOoJIwWWXH4JpXRIqyvgeI8qeExW6SxdXMpU6KNYbPOuVJMCR82a5PtPmMGPT6qsQ4fhwXt%2Fyjx2G4GOK%2FC8Wyexr6IlaDex%2BkuVPQgi7q8ZLBUwT%2F%2F4FEtc%2B2P8b%2F1yxgbcyTB1JT1mQr7SMs7f8gLJr2vEl%2FDSsYKnzuzrH3lhoWDheTsnpvfcaSKF0xR9HOum9PY4iDmtktBDm1A4zWqE5yG3Ky%2BKfhCbkmYJq5H0k%2B54xoOcdqOcQrTRe1cSeTMxdTdle3aKNCs%2F%2FS5eOI%2BrxcA97lnWlxIFaQAD6jsCMCCeekm3vu7g49HVr%2B7x9RsBhrDKKZyMEuZQqYmo27TeUTlQ9HhOrObGZ1vQ8k8ljNvQyVEVTrQfc9FIL1v3lJ%2Fq8PwJ2t6DryhTjQsmQiaj4fzElsutj5CdYlTXpDOWuFd1M%2Ba4430UaJvOaXzw4LYGCr0%2BMKz2vKy%2BtFKAnNoFKrYa%2BM4Nck4cD4K7Itf2HAGNWUIOZ6d0Wvwc65qpzFIbKIhqPIhXuZvPlMKZlxmHbSWtzTHUMpk--Xlz45RCTO8j4BXyr--%2FGsyo6ZFh8lKZvBdw8OxqA%3D%3D",
+      "domain": "github.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
