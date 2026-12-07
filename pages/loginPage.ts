@@ -38,8 +38,8 @@ export class loginPage{
     }
 
     async enterTOTPCodeAndSubmit(code: string):Promise<void>{
-
-    await this.totpField.fill(code);
+        await this.totpField.fill(code);
+        await this.page.getByRole('button', { name: 'Verify' }).click();
 
     }
     async validateLogin():Promise<void>{
