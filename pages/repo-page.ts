@@ -22,6 +22,13 @@ export class repoPage{
     readonly name:string
     readonly settingMenu:Locator
     readonly deleteRepoButton:Locator
+    readonly repoDeleteProceedButton:Locator
+    readonly deleteHeadingText:Locator
+    readonly confirmDeleteText:Locator
+    readonly confirmDeleteButton:Locator
+    readonly deleteProceedButton:Locator
+    readonly totpVerificationTextbox:Locator
+
 
     constructor(page:Page , reponame:string){
         this.page=page;
@@ -39,8 +46,15 @@ export class repoPage{
         this.validateVisiblityLabel=this.page.getByTestId('repo-visibility-label')
         this.settingMenu=this.page.getByRole('link',{name:"Settings"})
         this.deleteRepoButton = this.page.getByRole('button',{name:'Delete this repository'})
+        this.repoDeleteProceedButton = this.page.locator('[data-test-selector="repo-delete-proceed-button"]')
+        this.deleteHeadingText = this.page.getByRole('heading', { name: `Delete ${process.env.GITHUB_USERNAME}/${this.name}`})
+        this.confirmDeleteText = this.page.getByText('Unexpected bad things will happen if you don’t read this!', { exact: true })
+        this.confirmDeleteButton=this.page.getByRole("button",{name:'I have read and understand these effects'})
+        this.deleteProceedButton = this.page.locator('#repo-delete-proceed-button')
+        this.totpVerificationTextbox = this.page.getByRole('textbox', { name: 'Enter the verification code' })
+    }
 
-    }   
+
     async navigate(){
         await this.page.goto("https://github.com/ogtester85-ai?tab=repositories")
 
@@ -104,15 +118,21 @@ export class repoPage{
     async ValidateDeleteConfirmDialog(){
             const loginObj = new loginPage(this.page);
         
-        await expect(this.page.getByRole('heading', { name: `Delete ${process.env.GITHUB_USERNAME}/${this.name}`})).toBeVisible();
+        await expect(this.deleteHeadingText).toBeVisible();
         await expect(this.page.getByText(`${process.env.GITHUB_USERNAME}/${this.name}`).last()).toBeVisible();
-        await this.page.locator('[data-test-selector="repo-delete-proceed-button"]').click();
-        await expect( this.page.getByText('Unexpected bad things will happen if you don’t read this!', { exact: true })).toBeVisible();
-        await this.page.getByRole("button",{name:'I have read and understand these effects'}).click()
+        await this.repoDeleteProceedButton.click();
+        await expect(this.confirmDeleteText).toBeVisible();
+        await this.confirmDeleteButton.click()
         await this.page.getByRole('textbox', { name: `To confirm, type "${process.env.GITHUB_USERNAME}/${this.name}" in the box below` }).fill(`${process.env.GITHUB_USERNAME}/${this.name}`)
-        await this.page.locator('#repo-delete-proceed-button').click();
-        const code = await loginObj.getTOTPCode();
-        await loginObj.enterTOTPCodeAndSubmit(code);
+        await this.deleteProceedButton.click();
+        const codeVerificationBox= this.totpVerificationTextbox
+        if(await codeVerificationBox.isVisible()){
+            const code = await loginObj.getTOTPCode();
+         await loginObj.enterTOTPCodeAndSubmit(code);
+         await expect(this.page.getByText(`Your repository "${process.env.GITHUB_USERNAME}/${this.name}" was successfully deleted.`)).toBeVisible();
+
+        }
+        
         await expect(this.page.getByText(`Your repository "${process.env.GITHUB_USERNAME}/${this.name}" was successfully deleted.`)).toBeVisible();
     }
 

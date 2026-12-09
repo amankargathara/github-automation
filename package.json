@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "this respository consits the automation for github",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "npx playwright test tests/app.spec.ts"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amankargathara/github-automation.git"

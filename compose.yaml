@@ -1,0 +1,10 @@
+services:
+  tests:
+    build: .
+    ipc: host
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results
+    env_file:
+      - .env
+

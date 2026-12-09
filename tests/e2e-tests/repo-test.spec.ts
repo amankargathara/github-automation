@@ -15,11 +15,14 @@ test.afterAll("deleteRepo",async({browser})=>{
     const totpcode = new loginPage(page);
     await repo1.DeleteRepo();
     await repo1.ValidateDeleteConfirmDialog();
+    
+
     // const code = await totpcode.getTOTPCode();
 
     // await totpcode.enterTOTPCodeAndSubmit(code);
     // await page.getByRole('button', { name: 'Verify' }).click();
     // await expect(page.getByText(`Your repository "${process.env.GITHUB_USERNAME}/${name}" was successfully deleted.`)).toBeVisible();
+
 
 })
 
