@@ -29,7 +29,14 @@ export class commonPOMs{
     await this.page.getByPlaceholder(placeholdeText).fill(searchingWord);
     await expect(this.page.locator('li').filter({ hasText: searchingWord }).first()).toBeVisible();
     }
+    async toggleCheckbox(status:"checked"|"unchecked" , checkBoxName:string){
+      if(status=='checked'){
+        await this.page.getByRole('checkbox', { name: checkBoxName }).first().uncheck();
+    }else{
+        await this.page.getByRole('checkbox', { name: checkBoxName }).first().check();
 
+    }
+    }
     
     
     

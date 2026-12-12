@@ -28,6 +28,10 @@ export class repoPage{
     readonly confirmDeleteButton:Locator
     readonly deleteProceedButton:Locator
     readonly totpVerificationTextbox:Locator
+    readonly renameTextBox : Locator
+    readonly renameButton:Locator
+    readonly wikisCheckbox:Locator
+    readonly wikisLink:Locator
 
 
     constructor(page:Page , reponame:string){
@@ -52,6 +56,10 @@ export class repoPage{
         this.confirmDeleteButton=this.page.getByRole("button",{name:'I have read and understand these effects'})
         this.deleteProceedButton = this.page.locator('#repo-delete-proceed-button')
         this.totpVerificationTextbox = this.page.getByRole('textbox', { name: 'Enter the verification code' })
+        this.renameTextBox = this.page.getByRole('textbox', { name: 'Repository name' })
+        this.renameButton = page.getByRole('button', { name: 'Rename' }).first()
+        this.wikisCheckbox = page.getByRole('checkbox', { name: 'Wikis' })
+        this.wikisLink = page.getByRole('link', { name: 'Wiki' })
     }
 
 
@@ -135,6 +143,18 @@ export class repoPage{
         
         await expect(this.page.getByText(`Your repository "${process.env.GITHUB_USERNAME}/${this.name}" was successfully deleted.`)).toBeVisible();
     }
+
+     
+    
+     async toggleIssuesCheckbox(reponame:string , status:'checked'|'unchecked'){
+                 const commonFunction = new commonPOMs(this.page);
+  
+        await this.navigate();
+            await commonFunction.searchFunction(reponame,'Find a repository…')
+            await this.page.getByRole('link',{name:reponame}).click();
+            await this.settingMenu.click();
+
+     }
 
     
     
