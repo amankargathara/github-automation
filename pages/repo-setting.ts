@@ -82,20 +82,26 @@ export class settingPage{
   async toggleCheckboxandvalidate(reponame:string,status:'checked'|'unchecked',checkboxname:string , link:string){
          const commonFunction = new commonPOMs(this.page);
             await this.navigateToSettingPage()
+            const repoPath = new URL(this.page.url()).pathname.replace(/\/settings\/?$/, '');
+            const featurePath = link === 'Issues' ? 'issues' : link === 'Wiki' ? 'wiki' : undefined;
+            const featureLink = featurePath
+                ? this.page.locator(`a[href="${repoPath}/${featurePath}"]`)
+                : this.page.getByRole('link', { name: link, exact: true });
            
             if(status=='checked'){
            await expect(this.page.getByRole('checkbox', { name: checkboxname }).first()).toBeChecked();
-           await expect(this.page.getByRole('link', { name: link}).first()).toBeVisible();
+           await expect(featureLink).toBeVisible();
            await commonFunction.toggleCheckbox(status ,checkboxname)
-           await this.page.waitForTimeout(5000)
-          await expect(this.page.getByRole('link', { name: link }).first()).not.toBeVisible();
+           await this.page.reload();
+           await expect(this.page.getByRole('checkbox', { name: checkboxname }).first()).not.toBeChecked();
+           await expect(featureLink).toBeHidden();
             }else{
-                await expect(this.page.getByRole('checkbox', { name: checkboxname })).not.toBeChecked();
-                await expect(this.page.getByRole('link', { name: link })).not.toBeVisible();
+                await expect(this.page.getByRole('checkbox', { name: checkboxname }).first()).not.toBeChecked();
+                await expect(featureLink).toBeHidden();
                 await commonFunction.toggleCheckbox(status ,checkboxname)
-                           await this.page.waitForTimeout(5000)
-
-                await expect(this.page.getByRole('link', { name: link })).toBeVisible();
+                await this.page.reload();
+                await expect(this.page.getByRole('checkbox', { name: checkboxname }).first()).toBeChecked();
+                await expect(featureLink).toBeVisible();
             }
 
      }

@@ -7,6 +7,7 @@ const name= 'repo-'+Math.floor(Math.random()*1000)
 const updatedname= 'updaterepo-'+Math.floor(Math.random()*1000)
 
 
+
 test.beforeAll(async({request})=>{
    const apiPage = new APIpage()
    await apiPage.creatRepoUsingAPI(name);
@@ -28,6 +29,8 @@ test('update branch name',async({page})=>{
     const repo1 = new settingPage(page,name)
     await repo1.updateDefaultBranchName("main","default1");
 })
+
+test.describe.serial("feature section tests",async()=>{
 test('toggle wikiks',async({page})=>{
     const repo1 = new settingPage(page,name)
     await repo1.toggleCheckboxandvalidate(name,"checked","Wikis","Wiki")
@@ -36,4 +39,19 @@ test('toggle issues',async({page})=>{
     const repo1 = new settingPage(page,name)
     await repo1.toggleCheckboxandvalidate(name,"checked","Issues","Issues")
 })
+test('toggle project',async({page})=>{
+     const repo1 = new settingPage(page,name)
+    await repo1.toggleCheckboxandvalidate(name,"checked","Projects","Projects")
+})
+test('toggle discussion',async({page})=>{
+    const repo1 = new settingPage(page,name)
+        await repo1.toggleCheckboxandvalidate(name,"unchecked","Discussions","Discussions")
 
+})
+test('toggle pullrequest',async({page})=>{
+    const repo1 = new settingPage(page,name)
+    await repo1.toggleCheckboxandvalidate(name,"checked","Pull requests","Pull requests")
+})
+
+
+})

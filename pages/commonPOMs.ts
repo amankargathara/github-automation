@@ -25,8 +25,9 @@ export class commonPOMs{
       await this.page.locator('li').filter({ hasText: optionName }).first().click();
       
     }
-    async searchFunction(searchingWord:string , placeholdeText:string){
-    await this.page.getByPlaceholder(placeholdeText).fill(searchingWord);
+    async searchFunction(searchingWord:string , placeholdeText:string,role:"combobox"|"searchbox"="searchbox"){
+    // await this.page.getByPlaceholder(placeholdeText).fill(searchingWord);
+    await this.page.getByRole(`${role}`, { name: `${placeholdeText}` }).fill(`${searchingWord}`)
     await expect(this.page.locator('li').filter({ hasText: searchingWord }).first()).toBeVisible();
     }
     async toggleCheckbox(status:"checked"|"unchecked" , checkBoxName:string){

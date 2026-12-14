@@ -53,9 +53,11 @@ test('negative - create a dublicate repository',async({page})=>{
    await repo1.navigate();
     await page.getByRole('link',{name:'New'}).last().click();
     await page.getByRole('textbox',{name:'Repository name'}).fill(name); 
+    await page.waitForTimeout(40000)
     await expect(page.getByText(`${name} already exists in this account`, { exact: true })).toBeVisible();
 
 })
+
 
 
 
