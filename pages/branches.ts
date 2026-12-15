@@ -8,6 +8,7 @@ type changeBranch = {
 
 export class branchsCreation{
     readonly page:Page
+    readonly
 
 constructor(page:Page){
     this.page = page
@@ -61,10 +62,17 @@ async editFileAndContent(updatefilename:string , updateContent:string , reponame
     await this.page.getByRole('textbox', { name: 'File name' }).fill(updatefilename);
     await this.page.locator('[contenteditable="true"][role="textbox"]').fill(updateContent)
     
+    }
+
+    async deleteFile(Filename:string ,deleteCommitMessage:string){
+      await this.page.getByTestId('more-file-actions-button-nav-menu-wide').click();
+      await this.page.getByRole('menuitem', { name: 'Delete file' }).click();
+      await this.addCommit(deleteCommitMessage)
+      await expect(this.page.locator('td').filter({ hasText: `${Filename}` }).last()).not.toBeVisible();
+
 
 
     }
-
 
 
 }

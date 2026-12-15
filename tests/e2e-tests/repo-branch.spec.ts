@@ -46,13 +46,22 @@ test('add file & commit it in branch' ,async({page})=>{
     const comFun = new commonPOMs(page)
     const brachcreation1=new branchsCreation(page)
     await page.goto(`https://github.com/ogtester85-ai/${name}`)
-    await comFun.searchFunction(filename , "Go to file" , "combobox");
-   await page.getByRole('option', { name: filename }).click()
+    await page.getByRole("combobox", { name: 'Go to file' }).fill(filename)
+    await expect(page.getByRole('option', { name: `File ${filename} Go to file` })).toBeVisible();   await page.getByRole('option', { name: filename }).click()
     await brachcreation1.editFileAndContent(updatedFileName,updateFileContext,name,filename);
     await brachcreation1.addCommit("file content edited");
+    await expect(page.locator('#file-name-id-wide')).toHaveText(updatedFileName)
+await expect(page.getByText(`${updateFileContext}`, { exact: true }).first()).toBeVisible();
+ })
 
-
-    await brachcreation1.validateNewlyAddedFile(updatedFileName ,updateFileContext );
+ test("deleteFile",async({page})=>{
+    const comFun = new commonPOMs(page)
+    const brachcreation1=new branchsCreation(page)
+    await page.goto(`https://github.com/ogtester85-ai/${name}`)
+    await page.getByRole("combobox", { name: "Go to file"}).fill(updatedFileName)
+    await expect(page.getByRole('option', { name: `File ${updatedFileName} Go to file` })).toBeVisible();
+    await page.getByRole('option', { name: updatedFileName }).click()
+    await brachcreation1.deleteFile(updatedFileName , "deleted file"); 
  })
 
 })
