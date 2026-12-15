@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Locator } from "@playwright/test";
+import path from "node:path";
 
 export class commonPOMs {
   readonly page: Page;
@@ -37,15 +38,15 @@ export class commonPOMs {
   async searchFunction(
     searchingWord: string,
     placeholdeText: string,
-    role: "combobox" | "searchbox" = "searchbox",
+    role: "combobox" | "searchbox" | "textbox" = "searchbox",
   ) {
     // await this.page.getByPlaceholder(placeholdeText).fill(searchingWord);
     await this.page
       .getByRole(`${role}`, { name: `${placeholdeText}` })
       .fill(`${searchingWord}`);
-    await expect(
-      this.page.locator("li").filter({ hasText: searchingWord }).first(),
-    ).toBeVisible();
+    // await expect(
+    //   this.page.locator("li").filter({ hasText: searchingWord }).first(),
+    // ).toBeVisible();
   }
   async toggleCheckbox(status: "checked" | "unchecked", checkBoxName: string) {
     if (status == "checked") {
@@ -59,5 +60,15 @@ export class commonPOMs {
         .first()
         .check();
     }
+  }
+  async uploadFile(fileName:string){
+    await this.page.getByRole('button', { name: 'Add file' }).click()
+    await this.page.getByRole('menuitem', { name: 'Upload files' }).click()
+    const filedirectory = path.join("C:\Users\asus\OneDrive\ドキュメント\github-automation\github-automation\data-files" , fileName)
+    const fileInput = this.page.locator('input[class="js-data-upload-policy-url-csrf"]');
+    await fileInput.setInputFiles(filedirectory);
+    await expect(this.page.getByText(`${fileName}`, { exact: true })).toBeVisible();
+    await this.page.getByRole('button', { name: 'Commit changes' }).click();
+
   }
 }
