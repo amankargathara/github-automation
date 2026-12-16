@@ -4,7 +4,6 @@ import { loginPage } from '../../pages/loginPage'
 import { commonPOMs } from '../../pages/commonPOMs'
 import { settingPage } from '../../pages/repo-setting'
 import { APIpage } from '../../api/repo-apis'
-
 const name = 'repo-'+Math.floor(Math.random()*1000)
 
 
@@ -34,7 +33,7 @@ test('positive - create a new repository',async({page})=>{
     const repo1 = new repoPage(page,name);
     await repo1.navigate();
     await repo1.createRepoGeneral(name)
-    await repo1.createRepoVisibilty('Public');  
+    await repo1.createRepoVisibilty('Public');
     await repo1.createRepoReadme('on');
     await repo1.createGitIgnore('Node');
     await repo1.createLicense('MIT License');

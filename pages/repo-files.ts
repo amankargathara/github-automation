@@ -76,4 +76,12 @@ export class AddFile {
 			this.branchTableCells.filter({ hasText: filename }).last(),
 		).not.toBeVisible();
 	}
+	async createAndDownloadFile(fileName:string , downloadPath:string){
+ 
+		
+	}
+
+	
+
+
 }

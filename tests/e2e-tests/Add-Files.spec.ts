@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test'
 import { branchsCreation } from "../../pages/repo-branches";
-import { AddFile } from "../../pages/Add-file";
+import { AddFile } from "../../pages/repo-files";
 import { commonPOMs } from '../../pages/commonPOMs';
 import { APIpage } from '../../api/repo-apis';
 import { repoPage} from '../../pages/repo-page';
 import path from 'path';
 const authState = path.resolve(__dirname, '../../.auth/user.json');
-const name= 'repo-'+Math.floor(Math.random()*1000)
+const name = 'Automation-project-1'
 const branchName = 'Branch-'+Math.floor(Math.random()*1000)
 const fileContent = "automation test file"
 const filename= 'test-file-'+Math.floor(Math.random()*1000)
@@ -43,9 +43,10 @@ test.afterAll(async({browser})=>{
       await apiPage.deleteAPIs(name);
     }
 })
-test.describe.serial('',async()=>{
 
-test('add file & commit it in branch' ,async({page})=>{
+test.describe.serial('Repository file management',async()=>{
+
+test('creates and commits a file in the repository' ,async({page})=>{
   const filePage = new AddFile(page)
   const repoPage1 = new repoPage(page,name);
   const comFun = new commonPOMs(page)
@@ -57,7 +58,7 @@ test('add file & commit it in branch' ,async({page})=>{
 })
 
 
- test('update file name & content',async({page})=>{
+ test('renames a file and updates its content',async({page})=>{
     const comFun = new commonPOMs(page)
     const filePage=new AddFile(page)
     await page.goto(`https://github.com/ogtester85-ai/${name}`)
@@ -69,23 +70,38 @@ test('add file & commit it in branch' ,async({page})=>{
 await expect(page.getByText(`${updateFileContext}`, { exact: true }).first()).toBeVisible();
  })
 
- test("deleteFile",async({page})=>{
+ test("deletes a file from the repository",async({page})=>{
     const comFun = new commonPOMs(page)
    const filePage=new AddFile(page)
     await page.goto(`https://github.com/ogtester85-ai/${name}`)
     await page.getByRole("combobox", { name: "Go to file"}).fill(updatedFileName)
     await expect(page.getByRole('option', { name: `File ${updatedFileName} Go to file` })).toBeVisible();
     await page.getByRole('option', { name: updatedFileName }).click()
-    await filePage.deleteFile(updatedFileName , "deleted file"); 
+    await filePage.deleteFile(updatedFileName , "deleted file");
  })
-test('create new file by uploading',async({page})=>{
+
+ 
+test('uploads and commits a single file',async({page})=>{
      const filePage = new AddFile(page)
       const comFun = new commonPOMs(page)
-   await page.goto(`https://github.com/ogtester85-ai/${name}`)
-   await comFun.uploadFile("form test.xlsx")
+    await page.goto(`https://github.com/ogtester85-ai/${name}`)
+    await comFun.uploadFile("form test.xlsx")
    
  })
- 
- 
 
+ test('uploads and commits multiple files',async({page})=>{
+     const filePage = new AddFile(page)
+      const comFun = new commonPOMs(page)
+    await page.goto(`https://github.com/ogtester85-ai/${name}`)
+    await comFun.uploadFile(["form test.xlsx","custom_pairwise_testing.xlsx"])
+   
+ })
+
+ test('shows a validation message when committing without files',async({page})=>{
+ const filePage = new AddFile(page)
+ const comFun = new commonPOMs(page)
+ await page.goto(`https://github.com/ogtester85-ai/${name}`)
+ await comFun.uploadFile(null);
+ })
+ 
 })
